@@ -1,101 +1,19 @@
-# Tutorial Backend with Node
+# Student Worker Scheduling System — Backend
 
-This application allows users to create and maintain a list of tutorials that can have multiple lessons within. Please visit https://github.com/OC-ComputerScience/tutorial-frontend-vue2 for the Vue 2 frontend repository or https://github.com/OC-ComputerScience/tutorial-frontend-vue3 for the Vue 3 frontend repository.
+A REST API backend for a scheduling application used to manage student worker shifts, availability, task checklists, shift trades, and open-shift claims across multiple on-campus departments. Built with Node.js, Express, and Sequelize, connected to a MySQL database.
 
-#### Please note:
+> **Note:** This is the backend half of a two-repo project. The companion frontend repo (Vue) lives here: **[student-worker-scheduling-frontend](LINK_TO_YOUR_FRONTEND_REPO)** — the two work together as a single application.
 
-- You will need to create a database and be able to run it locally.
-- This project utilizes **Google Authentication** to allow users to log in.
-- You will need to provide a **Client ID from Google** for this project to run locally.
+This was a **semester-long group project** built by a team of five as part of CMSC 4243 (Software Engineering V), following Agile/Scrum methodology across five two-week sprints, with story gathering and demos done for real on-campus client departments. We worked in feature branches off a shared `dev` branch, used pull requests to review each other's work, and set up GitHub Actions to auto-deploy to AWS on merge.
 
-## Project Setup
+For setup instructions (database config, Google Authentication, environment variables, running locally, testing, logging, etc.), see the [original repository](https://github.com/Heibetz/scheduling-app-backend).
 
-1. Clone the project into your **XAMPP/xamppfiles/htdocs** directory.
+## My role
 
-```
-git clone https://github.com/OC-ComputerScience/tutorial-backend.git
-```
+I was one of five contributors on this team, working across the codebase throughout the semester. Full commit history is preserved in this repo.
 
-2. Install the project.
+---
 
-```
-npm install
-```
+**Note:** This repository was copied from the [original team project](https://github.com/Heibetz/scheduling-app-backend) to showcase in my personal portfolio. The code is our team's original work from the course.
 
-3. Configure **Apache** to point to **Node** for API requests.
-
-   - We recommend using XAMPP to serve this project.
-   - In XAMPP, find the **Edit/Configure** button for **Apache**.
-   - Edit the **conf** file, labeled **httpd.conf**.
-   - It may warn you when opening it but open it anyway.
-   - Add the following line as the **last line**:
-
-   ```
-   ProxyPass /tutorial http://localhost:3100/tutorial
-   ```
-
-   - Find the following line and remove the **#** at the front of the line.
-
-   ```
-   LoadModule proxy_http_module modules/mod_proxy_http.so
-   LoadModule proxy_http2_module modules/mod_proxy_http2.so
-   ```
-
-   - Save the file.
-   - **Restart Apache** and exit XAMPP.
-
-4. Make a local **tutorial** database.
-
-   - Create a schema/database.
-   - The sequelize in this project will make all the tables for you.
-
-5. Make sure you have a project registered with the **Google Developer console**.
-
-   - https://console.developers.google.com/
-   - Enable **Google+ API** and **Google Analytics API**.
-   - Enable an **OAuth consent screen**.
-   - Create an **OAuth client ID**.
-   - Save your **Client ID** and **Client Secret** in a safe place.
-
-6. Add a local **.env** file and make sure the **client ID** and **client secret** are the values you got from Google. Also make sure that the **database** variables are correct.
-
-   - CLIENT_ID = '**your-google-client-id**'
-   - CLIENT_SECRET = '**your-google-client-secret**'
-   - DB_HOST = 'localhost'
-   - DB_PW = '**your-local-database-password**'
-   - DB_USER = '**your-local-database-username**' (usually "root")
-   - DB_NAME = '**your-local-database-name**'
-
-7. Compile and run the project locally.
-
-```
-npm run start
-```
-
-8. Test your project.
-   - Note that to test your backend, you don't need anything to be running.
-
-```
-npm run test
-```
-
-## Logging
-
-This project uses **Winston** for application logging and **Morgan** for HTTP request logging.
-
-- Logs are written to `logs/error.log` (errors only) and `logs/all.log` (all levels)
-- Console output is colored for better readability in development
-- Log levels: error, warn, info, http, debug
-
-For detailed logging documentation, see [LOGGING.md](LOGGING.md).
-
-### Using the Logger
-
-```javascript
-import logger from "./app/config/logger.js";
-
-logger.info("Information message");
-logger.error("Error message");
-logger.warn("Warning message");
-logger.debug("Debug message");
-```
+**AI disclosure:** This README's wording was drafted with AI assistance and reviewed by me.
